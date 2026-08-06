@@ -1,0 +1,98 @@
+<UserControl x:Class="Yangın.FireDockpaneView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:Yangın"
+             mc:Ignorable="d"
+             d:DesignHeight="520" d:DesignWidth="360">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/ArcGIS.Desktop.Framework;component\Themes\Default.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <local:InverseBooleanConverter x:Key="InverseBooleanConverter" />
+            <local:BoolToDimOpacityConverter x:Key="BoolToDimOpacityConverter" />
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="10">
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding Heading}" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" />
+                <Button Grid.Column="1" Content="?" Width="24" Height="24" Command="{Binding ShowInfoCommand}"
+                        ToolTip="Bu araç hakkında bilgi" />
+            </Grid>
+
+            <TextBlock Text="Görüntü kaynağı" Margin="0,0,0,2" />
+            <ComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding SelectedSource}" Margin="0,0,0,4" />
+            <CheckBox Content="Bandları ada göre otomatik algıla" IsChecked="{Binding AutoDetect}" Margin="0,0,0,2" />
+            <TextBlock Text="Kaynak seçilince bandlar tahmini doldurulur; çalıştırınca araç görüntünün band adlarından doğrusunu bulur ve gerekirse düzeltir."
+                       TextWrapping="Wrap" FontStyle="Italic" Opacity="0.7" Margin="0,0,0,10" />
+
+            <Button Content="Harita Katmanlarını Yenile" Command="{Binding RefreshLayersCommand}" Margin="0,0,0,10" HorizontalAlignment="Left" />
+
+            <TextBlock Text="Yangın öncesi raster" Margin="0,4,0,2" />
+            <ComboBox ItemsSource="{Binding RasterLayers}" DisplayMemberPath="Name"
+                      SelectedItem="{Binding SelectedPreRaster}" Margin="0,0,0,4" />
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" Text="{Binding PreRasterPath, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Gözat..." Command="{Binding BrowsePreRasterCommand}" Margin="4,0,0,0" />
+            </Grid>
+
+            <TextBlock Text="Yangın sonrası raster" Margin="0,4,0,2" />
+            <ComboBox ItemsSource="{Binding RasterLayers}" DisplayMemberPath="Name"
+                      SelectedItem="{Binding SelectedPostRaster}" Margin="0,0,0,4" />
+            <Grid Margin="0,0,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" Text="{Binding PostRasterPath, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Gözat..." Command="{Binding BrowsePostRasterCommand}" Margin="4,0,0,0" />
+            </Grid>
+
+            <Grid Margin="0,4,0,8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="8" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Opacity="{Binding AutoDetect, Converter={StaticResource BoolToDimOpacityConverter}}">
+                    <TextBlock Text="NIR band no" Margin="0,0,0,2" />
+                    <TextBox Text="{Binding NirBand, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" Opacity="{Binding AutoDetect, Converter={StaticResource BoolToDimOpacityConverter}}">
+                    <TextBlock Text="SWIR band no" Margin="0,0,0,2" />
+                    <TextBox Text="{Binding SwirBand, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="dNBR eşik değeri" Margin="0,0,0,2" />
+            <TextBox Text="{Binding ThresholdText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+
+            <TextBlock Text="Çıktı yanmış alan (poligon)" Margin="0,0,0,2" />
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBox Grid.Column="0" Text="{Binding OutputPath, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Grid.Column="1" Content="Gözat..." Command="{Binding BrowseOutputCommand}" Margin="4,0,0,0" />
+            </Grid>
+
+            <Button Content="Çalıştır" Command="{Binding RunCommand}" IsEnabled="{Binding IsRunning, Converter={StaticResource InverseBooleanConverter}}"
+                    HorizontalAlignment="Left" Padding="12,4" Margin="0,0,0,10" />
+
+            <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

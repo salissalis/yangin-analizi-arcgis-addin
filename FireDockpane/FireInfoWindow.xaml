@@ -1,0 +1,70 @@
+<Window x:Class="Yangın.FireInfoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Yanmış Alan Çıkarımı (dNBR) — Nasıl Çalışır?"
+        Width="480" Height="560"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResizeWithGrip">
+    <Grid Margin="16">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Yanmış Alan Çıkarımı (dNBR) — Nasıl Çalışır?" FontWeight="Bold" FontSize="16"
+                           TextWrapping="Wrap" Margin="0,0,0,12" />
+
+                <TextBlock Text="Amaç" FontWeight="Bold" Margin="0,0,0,4" />
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,12">
+                    Bu araç, yangın öncesi ve sonrası uydu görüntülerini karşılaştırarak yanmış alanı otomatik çıkarır ve poligon + hektar olarak verir. Yöntem, yangın çalışmalarında standart olan
+                    <Italic>dNBR (differenced Normalized Burn Ratio)</Italic> yaklaşımıdır.
+                </TextBlock>
+
+                <TextBlock Text="Mantık" FontWeight="Bold" Margin="0,0,0,4" />
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,12">
+                    Sağlıklı bitki örtüsü yakın kızılötesinde (NIR) yüksek, kısa dalga kızılötesinde (SWIR) düşük yansıtır; yanmış alanlar bunun tersini yapar. NBR bu farkı ölçer:
+                    NBR = (NIR − SWIR) / (NIR + SWIR).
+                    Yangın öncesi ve sonrası NBR'nin farkı alınır:
+                    dNBR = NBR(öncesi) − NBR(sonrası).
+                    dNBR ne kadar büyükse yanık şiddeti o kadar yüksektir; bir eşik değerinin üstündeki hücreler "yanmış" kabul edilip poligona çevrilir.
+                </TextBlock>
+
+                <TextBlock Text="Ön koşul" FontWeight="Bold" Margin="0,0,0,4" />
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,12">
+                    Görüntüler tercihen reflektans (yansıma) değerlerine düzeltilmiş olmalıdır; ham sayısal değerler sonucu bozabilir. (Esri NBR yönergesi.)
+                </TextBlock>
+
+                <TextBlock Text="Alanlar ne için?" FontWeight="Bold" Margin="0,0,0,4" />
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+                    <Bold>Görüntü kaynağı:</Bold> Uydunuzu seçin (Sentinel-2, Landsat, MODIS…). Araç, o uydunun NIR ve SWIR band adlarını bilir ve görüntünüzün içindeki band adlarından doğru bandı otomatik bulur. Böylece bandları elle bilmeniz gerekmez.
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+                    <Bold>Yangın öncesi / sonrası raster:</Bold> Aynı bölgeyi kapsayan, hizalı iki çok bantlı görüntü. Öncesi yangından önce, sonrası hemen sonra olmalı.
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+                    <Bold>NIR / SWIR band no:</Bold> Kaynağa göre otomatik dolar. "Otomatik algıla" kapalıysa veya band adları okunamıyorsa buraya elle girebilirsiniz. NIR ≈ 0.76–0.90 µm, SWIR ≈ 2.08–2.35 µm bandıdır.
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+                    <Bold>dNBR eşik değeri:</Bold> Yanmış/yanmamış sınırı. Yüksek eşik (ör. 0.27) daha kesin ama dar; düşük eşik (ör. 0.10) daha geniş ama gürültülü sonuç verir. Sonuç kabaysa eşiği yükseltin, az yakalıyorsa düşürün.
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,12">
+                    <Bold>Çıktı yanmış alan (poligon):</Bold> Sonuç poligon katmanı; Area_ha alanında her parçanın alanı hektar olarak yazılır.
+                </TextBlock>
+
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,12" FontStyle="Italic">
+                    İpucu: dNBR su yüzeylerine de duyarlıdır; büyük su kütleleri varsa sonucu gözle kontrol edin.
+                </TextBlock>
+
+                <TextBlock Margin="0,12,0,0">
+                    <Hyperlink NavigateUri="https://pro.arcgis.com/en/pro-app/latest/arcpy/spatial-analyst/nbr.htm"
+                               RequestNavigate="Hyperlink_RequestNavigate">
+                        Daha fazla bilgi: Esri NBR yardım sayfası
+                    </Hyperlink>
+                </TextBlock>
+                <TextBlock Margin="0,4,0,0">
+                    <Hyperlink NavigateUri="https://un-spider.org/advisory-support/recommended-practices/recommended-practice-burn-severity/in-detail/normalized-burn-ratio"
+                               RequestNavigate="Hyperlink_RequestNavigate">
+                        İkincil kaynak: UN-SPIDER NBR rehberi
+                    </Hyperlink>
+                </TextBlock>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

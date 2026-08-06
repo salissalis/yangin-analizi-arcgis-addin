@@ -1,0 +1,33 @@
+# Visual Studio / .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# ArcGIS proje ve veri (repoya girmemeli)
+*.aprx
+*.aprx.lock
+*.gdb/
+*.sde
+*.tif
+*.tiff
+*.img
+*.jp2
+*.tfw
+*.ovr
+*.rrd
+GpMessages/
+ImportLog/
+
+# Python derleme artigi
+__pycache__/
+*.pyc
+
+# Pro tarafindan otomatik uretilen, yerel makine yolu iceren metadata/ayar dosyalari
+Toolboxes/*.pyt.xml
+Properties/launchSettings.json
+
+# Diğer
+*.tmp
+Thumbs.db
